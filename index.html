@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrofy – Find out about any plant or tree</title>
+  <meta name="description" content="Entrofy: type the name of any plant or tree and learn its biological name, what it is, and its benefits for the body." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="logo">🌿 Entrofy</a>
+    <span class="tag">your little plant guide</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What plant or tree do you want to know about?</h1>
+      <p>Type any name — like <b>Neem</b>, <b>Tulsi</b> or <b>Mango tree</b> — and Entrofy tells you its biological name, a bit about it, and how it can help your body.</p>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <label for="plant-input" class="visually-hidden">Plant or tree name</label>
+        <input id="plant-input" type="text" placeholder="e.g. Aloe vera" maxlength="80" required />
+        <button type="submit" id="search-btn">Search 🔍</button>
+      </form>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip">Neem</button>
+        <button type="button" class="chip">Tulsi</button>
+        <button type="button" class="chip">Aloe vera</button>
+        <button type="button" class="chip">Banyan tree</button>
+        <button type="button" class="chip">Peepal</button>
+        <button type="button" class="chip">Ginger</button>
+      </div>
+    </section>
+
+    <!-- Loading -->
+    <div id="loading" class="loading" hidden>
+      <div class="sprout">🌱</div>
+      <p>Looking up your plant…</p>
+    </div>
+
+    <!-- Error / not found -->
+    <div id="error" class="error" hidden></div>
+
+    <!-- Result -->
+    <article id="result" class="result" hidden>
+      <div class="card name-card">
+        <p class="step">1. Biological name</p>
+        <h2 id="bio-name" class="bio-name"></h2>
+        <p id="common-name" class="common-name"></p>
+        <div id="badges" class="badges"></div>
+        <p id="other-names" class="other-names"></p>
+      </div>
+
+      <div class="card">
+        <p class="step">2. About this plant</p>
+        <p id="about" class="about"></p>
+        <ul id="facts" class="facts"></ul>
+      </div>
+
+      <div class="card">
+        <p class="step">3. Benefits for the body</p>
+        <ul id="benefits" class="benefits"></ul>
+        <p id="caution" class="caution" hidden></p>
+      </div>
+
+      <p class="note">ℹ️ This information is for learning only. Please ask a doctor before using any plant as medicine.</p>
+    </article>
+
+    <!-- Recent searches -->
+    <section id="recent-box" class="recent" hidden>
+      <h3>Your recent searches</h3>
+      <div id="recent" class="recent-list"></div>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    Made with 💚 by Entrofy
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
